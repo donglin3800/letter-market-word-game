@@ -1,0 +1,119 @@
+/* Letter Market: a trading-floor look — warm paper, dark green, gold coins. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  background: #f7f0dc;
+  color: #23201a;
+  min-height: 100vh;
+}
+button { font-family: inherit; cursor: pointer; }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.topbar {
+  display: flex; align-items: center; gap: 24px;
+  background: #1e6b3a; color: #fff;
+  padding: 10px 22px;
+}
+.brand h1 { margin: 0; font-size: 30px; letter-spacing: 2px; }
+.brand p { margin: 2px 0 0; font-size: 14px; opacity: 0.9; }
+.purse { margin-left: auto; text-align: right; }
+.purse .coins { font-size: 34px; font-weight: bold; color: #ffd75e; line-height: 1; }
+.purse .day { font-size: 14px; margin-top: 4px; }
+.goal { width: 220px; }
+.goal-track { height: 12px; background: rgba(255,255,255,0.25); border-radius: 6px; overflow: hidden; }
+.goal-fill { height: 100%; width: 20%; background: #ffd75e; border-radius: 6px; transition: width 0.3s; }
+.goal-text { font-size: 13px; margin-top: 4px; text-align: right; }
+.howto-btn {
+  background: #ffd75e; color: #23201a; border: none; border-radius: 8px;
+  font-size: 15px; font-weight: bold; padding: 10px 14px;
+}
+
+.board {
+  display: grid; grid-template-columns: 660px 1fr; gap: 20px;
+  padding: 18px 22px; max-width: 1280px; margin: 0 auto;
+}
+.board h2 { margin: 0 0 10px; font-size: 21px; }
+.board h3 { margin: 14px 0 8px; font-size: 17px; }
+.hint { font-size: 13px; font-weight: normal; color: #6b6252; }
+
+.market { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.tile {
+  background: #fffdf4; border: 2px solid #c9b98a; border-radius: 10px;
+  padding: 8px 6px 6px; text-align: center; min-height: 96px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  transition: transform 0.08s, border-color 0.08s;
+}
+.tile:hover:not(:disabled) { transform: translateY(-2px); border-color: #1e6b3a; }
+.tile-letter { font-size: 40px; font-weight: bold; line-height: 1; }
+.tile-points { font-size: 12px; color: #6b6252; margin-top: 4px; }
+.trend { font-size: 16px; font-weight: bold; margin-top: 2px; }
+.trend.up { color: #b3261e; }
+.trend.down { color: #1e6b3a; }
+.trend.flat { color: #6b6252; }
+.up { color: #b3261e; }
+.down { color: #1e6b3a; }
+.market-note { font-size: 14px; color: #6b6252; margin: 12px 0 0; }
+
+.tray {
+  display: flex; gap: 8px; min-height: 64px; align-items: center;
+  background: #fffdf4; border: 2px dashed #c9b98a; border-radius: 10px; padding: 8px 12px;
+}
+.tray-hint { color: #8a7f68; font-style: italic; font-size: 15px; }
+.tray-letter {
+  width: 52px; height: 52px; font-size: 32px; font-weight: bold;
+  background: #1e6b3a; color: #fff; border: none; border-radius: 8px;
+}
+.word-preview { font-size: 17px; margin: 10px 0; min-height: 24px; }
+.word-preview.ready { color: #1e6b3a; font-weight: bold; }
+.actions { display: flex; gap: 10px; }
+.btn {
+  border: none; border-radius: 8px; padding: 12px 18px;
+  font-size: 16px; font-weight: bold; color: #fff; background: #1e6b3a;
+}
+.btn.clear { background: #6b6252; }
+.btn.endday { background: #8a5a12; }
+.btn.start { background: #1e6b3a; font-size: 19px; padding: 14px 26px; margin-top: 14px; }
+
+.rack { display: flex; gap: 8px; min-height: 62px; }
+.rack-letter {
+  width: 56px; height: 56px; font-size: 30px; font-weight: bold;
+  background: #ffd75e; color: #23201a; border: 2px solid #c9a13a; border-radius: 8px;
+  display: flex; flex-direction: column; align-items: center; line-height: 1.05;
+}
+.rack-letter span { font-size: 11px; font-weight: normal; }
+.rack-slot {
+  width: 56px; height: 56px; border: 2px dashed #c9b98a; border-radius: 8px;
+}
+.message { font-size: 16px; margin: 14px 0 8px; min-height: 44px; line-height: 1.35; }
+.message.good { color: #1e6b3a; font-weight: bold; }
+.message.bad { color: #b3261e; }
+.sale { margin-bottom: 8px; }
+.sale-banner {
+  background: #fff3c4; border: 2px solid #d9a441; border-radius: 8px;
+  padding: 8px 12px; font-size: 15px; font-weight: bold; color: #6b4a00;
+}
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 6px; }
+.stats div { background: #fffdf4; border: 1px solid #e0d5b5; border-radius: 8px; padding: 8px; text-align: center; }
+.stats b { display: block; font-size: 19px; }
+.stats span { font-size: 12px; color: #6b6252; }
+
+.overlay {
+  position: fixed; inset: 0; background: rgba(35, 32, 26, 0.55);
+  display: flex; align-items: center; justify-content: center; z-index: 10;
+}
+.overlay[hidden] { display: none; }
+.card {
+  background: #fffdf4; border-radius: 14px; max-width: 640px; width: calc(100% - 48px);
+  padding: 26px 32px; box-shadow: 0 12px 40px rgba(0,0,0,0.35); max-height: calc(100vh - 40px); overflow: auto;
+}
+.big-title { margin: 0; font-size: 46px; letter-spacing: 3px; color: #1e6b3a; text-align: center; }
+.tagline { text-align: center; font-size: 19px; margin: 8px 0 4px; }
+.card h2 { margin: 0 0 10px; font-size: 24px; color: #1e6b3a; }
+.howto-steps { font-size: 16px; line-height: 1.5; padding-left: 22px; margin: 10px 0; }
+.howto-steps li { margin-bottom: 8px; }
+.howto-note, .howto-controls { font-size: 15px; line-height: 1.45; }
+.fine { font-size: 13px; color: #6b6252; text-align: center; }
+#end-title { font-size: 34px; text-align: center; }
+#end-text { font-size: 18px; line-height: 1.5; text-align: center; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

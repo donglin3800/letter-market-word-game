@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letter Market — Buy low. Spell high.</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <h1>LETTER MARKET</h1>
+    <p>Buy low. Spell high. Reach $100 in 10 days.</p>
+  </div>
+  <div class="purse">
+    <div class="coins" id="coins">$20</div>
+    <div class="day" id="day">Day 1 / 10</div>
+  </div>
+  <div class="goal">
+    <div class="goal-track"><div class="goal-fill" id="goal-fill"></div></div>
+    <div class="goal-text" id="goal-text">$20 of $100 goal</div>
+  </div>
+  <button class="howto-btn" data-action="howto">? How to play</button>
+</header>
+
+<main class="board">
+  <section class="market-panel" aria-label="Market stall">
+    <h2>Market stall <span class="hint">click a tile to buy it</span></h2>
+    <div class="market" id="market"></div>
+    <p class="market-note">Prices move overnight. <b class="up">▲ dearer</b> · <b class="down">▼ cheaper</b> · the number under each letter is its points.</p>
+  </section>
+
+  <section class="play-panel" aria-label="Your word">
+    <h2>Your word</h2>
+    <div class="tray" id="tray"></div>
+    <div class="word-preview" id="word-preview">Your word appears here</div>
+    <div class="actions">
+      <button class="btn sell" id="sell-btn" data-action="sell">Sell word ⏎</button>
+      <button class="btn clear" data-action="clear">Clear</button>
+      <button class="btn endday" id="endday-btn" data-action="endday">End day (N) →</button>
+    </div>
+    <h3>Your rack <span class="hint">click a letter to spell with it</span></h3>
+    <div class="rack" id="rack"></div>
+    <div class="message" id="message" role="status"></div>
+    <div class="sale" id="sale"></div>
+    <div class="stats" id="stats"></div>
+  </section>
+</main>
+
+<div class="overlay" id="start-overlay">
+  <div class="card start-card">
+    <h1 class="big-title">LETTER MARKET</h1>
+    <p class="tagline">Buy low. Spell high. Reach <b>$100 in 10 days</b>.</p>
+    <div id="start-howto"></div>
+    <button class="btn start" data-action="start">Open the market — Start Day 1</button>
+    <p class="fine">A complete original word game. No sign-up, no network, just you and the letters.</p>
+  </div>
+</div>
+
+<div class="overlay" id="howto-overlay" hidden>
+  <div class="card">
+    <div id="howto-body"></div>
+    <button class="btn start" data-action="close-howto">Back to the market</button>
+  </div>
+</div>
+
+<div class="overlay" id="end-overlay" hidden>
+  <div class="card">
+    <h2 id="end-title">The market closed…</h2>
+    <p id="end-text"></p>
+    <button class="btn start" data-action="again">Play again</button>
+  </div>
+</div>
+
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
